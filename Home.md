@@ -1,4 +1,4 @@
-# Multi-database migrations
+# Multi-database/Multi-tenant migrations
 Your migration class has to implement **MultiDbInterface** to avail for cross-database migrations.
 This interface defines two methods:
 ```php

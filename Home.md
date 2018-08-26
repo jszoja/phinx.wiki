@@ -25,5 +25,30 @@ This interface defines two methods:
     public function getDbList($group);
 ```
 
+## Sample migration class
+```php
+class Multi3 extends AbstractMigration implements MultiDbInterface
+{
 
+    public function getDbGroup() {
+        return 'tenant';
+    }
+
+    // $group is a returned value of getDbGroup()
+    public function getDbList($group)
+    {
+        $tenants = [ 'client1', 'client2', 'client3' ];
+        return $group === 'tenant'
+            ? $tenants
+            : ['core'] + $tenants;
+    }    
+
+    public function change()
+    {
+        $products = $this->table('products');
+        $products->addColumn('name', 'string', ['limit' => 128])
+            ->create();
+    }
+}
+```
 

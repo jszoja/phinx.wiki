@@ -1,4 +1,6 @@
 # Multi-database/Multi-tenant migrations
+I implemented this concept in the **multidb** branch.
+
 Your migration class has to implement **MultiDbInterface** to avail for cross-database migrations.
 This interface defines two methods:
 ```php
